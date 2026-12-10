@@ -1,73 +1,195 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+Property Listing & Reservation API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A backend application for managing property listings, user accounts, reservations, and saved properties. Built with NestJS, TypeScript, Prisma, and MongoDB.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Overview
 
-## Description
+Property Listing is a REST API designed to support a property rental platform. It provides functionality for managing property listings, handling reservations, authenticating users, and organizing favorite properties.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+The application follows a modular architecture using NestJS, separating business logic into dedicated modules and services.
 
-## Installation
+Core Features
 
-```bash
-$ npm install
-```
+User Management
 
-## Running the app
+* User registration and account management.
+* Password hashing using bcrypt.
+* User retrieval and profile-related operations.
 
-```bash
-# development
-$ npm run start
+Authentication
 
-# watch mode
-$ npm run start:dev
+* JWT-based authentication.
+* HTTP-only cookie-based token storage.
+* Login and logout endpoints.
+* Current user retrieval through token verification.
 
-# production mode
-$ npm run start:prod
-```
+Property Listings
 
-## Test
+* Create and manage property listings.
+* Store property details, images, amenities, and house rules.
+* Associate listings with their owners.
+* Retrieve listings using multiple filtering criteria.
+* Filter by category, location, capacity, and property characteristics.
 
-```bash
-# unit tests
-$ npm run test
+Reservation Management
 
-# e2e tests
-$ npm run test:e2e
+* Create reservations for available properties.
+* Check existing reservations for overlapping dates.
+* Retrieve reservations by user, property, or property owner.
+* Delete reservations.
 
-# test coverage
-$ npm run test:cov
-```
+Favorites
 
-## Support
+* Add properties to a user’s favorites.
+* Remove properties from favorites.
+* Retrieve saved properties.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Architecture
 
-## Stay in touch
+The application follows a modular backend architecture, separating controllers, services, DTOs, and database access.
 
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+src/
+├── auth/
+│   ├── controllers/
+│   ├── services/
+│   ├── guards/
+│   ├── middlewares/
+│   └── utils/
+├── users/
+│   ├── controllers/
+│   ├── services/
+│   └── dtos/
+├── listings/
+│   ├── controller/
+│   ├── services/
+│   └── dtos/
+├── reservation/
+│   ├── controllers/
+│   ├── services/
+│   └── dto/
+├── favorites/
+│   ├── controllers/
+│   └── services/
+├── actions/
+├── types/
+├── app.module.ts
+└── main.ts
+prisma/
+└── schema.prisma
 
-## License
+Database Design
 
-Nest is [MIT licensed](LICENSE).
+Prisma ORM is used to interact with MongoDB.
+
+The data model includes:
+
+* User: Account information, credentials, and relationships with listings and reservations.
+* Listing: Property information, location, pricing, amenities, and ownership.
+* Reservation: Booking dates, guest count, user, and associated property.
+* Account: Account provider information.
+* VerificationToken: Email verification token records.
+
+Relationships are defined through Prisma’s data model, with MongoDB ObjectId references.
+
+Technology Stack
+
+Technology	Purpose
+NestJS	Backend framework
+TypeScript	Application development
+Prisma ORM	Database access and data modeling
+MongoDB	Database
+JWT	Authentication
+Passport	Authentication strategies
+bcrypt	Password hashing
+class-validator	Request validation
+Jest	Testing
+
+API
+
+The API uses the /api global prefix.
+
+Method	Endpoint	Description
+POST	/api/users/create	Register a user
+GET	/api/users	Retrieve users
+POST	/api/auth/login	Authenticate a user
+POST	/api/auth/logout	End the authenticated session
+GET	/api/auth/status	Retrieve current user status
+POST	/api/listings/createListing	Create a property listing
+GET	/api/listings	Retrieve and filter listings
+GET	/api/listings/:id	Retrieve a listing
+DELETE	/api/listings/deleteListing/:id	Delete an owned listing
+POST	/api/reservations/new-reservation	Create a reservation
+GET	/api/reservations	Retrieve reservations
+GET	/api/reservations/user-reservations	Filter reservations
+POST	/api/favorites/new-favorite/:id	Add a favorite
+DELETE	/api/favorites/delete-favorite/:id	Remove a favorite
+GET	/api/favorites/favorite-listing	Retrieve favorite listings
+
+Authentication-dependent operations use the JWT cookie.
+
+Getting Started
+
+Prerequisites
+
+* Node.js
+* npm
+* MongoDB instance
+
+Installation
+
+Clone the repository:
+
+git clone https://github.com/OnixChiconela/propertyListing.git
+cd propertyListing
+
+Install dependencies:
+
+npm install
+
+Environment Configuration
+
+Create a .env file in the project root:
+
+DATABASE_URL="your_mongodb_connection_string"
+JWT_SECRET="your_secret_key"
+
+Replace the placeholder values with your MongoDB connection string and a secure JWT secret.
+
+Generate Prisma Client
+
+npx prisma generate
+
+Run the Application
+
+Development mode:
+
+npm run start:dev
+
+Build the application:
+
+npm run build
+
+Testing
+
+Run the available test suites:
+
+# Unit tests
+npm run test
+# End-to-end tests
+npm run test:e2e
+# Test coverage
+npm run test:cov
+
+Future Improvements
+
+* Expand automated testing for business logic and API endpoints.
+* Improve reservation concurrency and validation.
+* Complete email verification workflows.
+* Strengthen authentication and authorization.
+* Improve API documentation and error handling.
+
+Author
+
+Jose Chiconela
+
+GitHub: https://github.com/OnixChiconela
